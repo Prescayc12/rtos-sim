@@ -17,9 +17,13 @@ set(FREERTOS_SOURCES
 
 set(PROJECT_SOURCES
     main.cpp
+    heater.cpp
+    shared_data.cpp
     tasks/sensor_task.cpp
-    tasks/logger_task.cpp
+    tasks/monitor_task.cpp
     tasks/display_task.cpp
+    tasks/cooler_task.cpp
+    tasks/heater_task.cpp
 )
 
 include_directories(
@@ -29,6 +33,12 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/tasks
 )
+
+option(ENABLE_DEBUG "Enable debug output" OFF)
+
+if(ENABLE_DEBUG)
+    add_compile_definitions(DEBUG)
+endif()
 
 add_executable(rtos-sim ${FREERTOS_SOURCES} ${PROJECT_SOURCES})
 

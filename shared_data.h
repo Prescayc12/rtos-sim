@@ -4,10 +4,10 @@
 #include <semphr.h>
 
 struct SensorData {
-    int temperature;
-    int humidity;
+    float temperature;
 };
 
 extern SensorData g_sensorData;
 extern SemaphoreHandle_t g_dataMutex;
-extern SemaphoreHandle_t g_dataReadySemaphore;
+extern SemaphoreHandle_t g_displaySemaphore;
+extern SemaphoreHandle_t g_coolerSemaphore;
